@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart | ArtAura</title>
+    <style>
+        :root {
+            --brand-blue: #A0C4FF;
+            --brand-purple: #9D4EDD;
+            --danger-red: #e63946;
+        }
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; background: #f9f9f9; color: #333; }
+        .cart-container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { text-align: left; padding: 15px; border-bottom: 2px solid var(--brand-blue); color: var(--brand-purple); }
+        td { padding: 15px; border-bottom: 1px solid #eee; }
+        
+        .total-section { text-align: right; margin-top: 30px; padding-top: 20px; border-top: 2px solid #eee; }
+        .grand-total { font-size: 1.8em; color: #FF8C00; font-weight: bold; }
+        
+        .btn-checkout { background: #FF8C00; color: white; padding: 15px 40px; text-decoration: none; border-radius: 30px; font-weight: bold; display: inline-block; transition: 0.3s; }
+        .btn-checkout:hover { background: #e67e00; transform: scale(1.05); }
+        
+        .remove-link { color: var(--danger-red); text-decoration: none; font-weight: bold; font-size: 0.9em; }
+        .remove-link:hover { text-decoration: underline; }
+        
+        .back-link { text-decoration: none; color: var(--brand-purple); font-weight: 600; display: inline-block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="cart-container">
+        <a href="{% url 'home' %}" class="back-link">← Continue Shopping</a>
+        <h1>Your Art Gallery Cart 🛒</h1>
+
+        {% if items %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Artwork</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td><strong>{{ item.product.title }}</strong></td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.product.price }}</td>
+                    <td>₹{{ item.subtotal }}</td>
+                    <td>
+                        <a href="{% url 'remove_from_cart' item.product.id %}" class="remove-link">Remove Item</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="total-section">
+            <p>Ready to bring these masterpieces home?</p>
+            <div class="grand-total">Total: ₹{{ total }}</div>
+            <br>
+            <a href="#" class="btn-checkout" onclick="alert('Payment Gateway Integration Coming Soon!')">Proceed to Checkout</a>
+        </div>
+        
+        {% else %}
+        <div style="text-align: center; padding: 50px;">
+            <h3>Your cart is empty!</h3>
+            <p>Go back to the gallery and find some inspiration.</p>
+            <a href="{% url 'home' %}" class="btn-checkout" style="background: var(--brand-blue);">Browse Art</a>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

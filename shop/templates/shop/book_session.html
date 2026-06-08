@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book a Session | ArtAura</title>
+    <style>
+        body { font-family: sans-serif; background: #fdfdfd; padding: 50px; }
+        .form-container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 10px; border: 1px solid #A0C4FF; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        .btn-submit { background: #9D4EDD; color: white; border: none; padding: 15px; width: 100%; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2 style="color: #2D2D2D; text-align: center;">Book Your Art Session</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+            
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+            
+            <label>Preferred Date</label>
+            <input type="date" name="date" required>
+            
+            <label>Art Topic</label>
+            <select name="topic">
+                <option value="Oil Painting Basics">Oil Painting Basics</option>
+                <option value="Water Color Mastery">Water Color Mastery</option>
+                <option value="Digital Art for Beginners">Digital Art for Beginners</option>
+            </select>
+            
+            <button type="submit" class="btn-submit">Confirm Booking</button>
+        </form>
+        <br>
+        <a href="{% url 'home' %}" style="text-decoration: none; color: #9D4EDD;">← Back to Home</a>
+    </div>
+</body>
+</html>

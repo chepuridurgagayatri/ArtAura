@@ -1,0 +1,34 @@
+{% load static %}  <!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+    <title>ArtAura | Login</title>
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <img src="{% static 'shop/images/logo.png' %}" alt="ArtAura Logo">
+        
+        <h2>ArtAura</h2>
+        <p style="color: #666; margin-bottom: 20px;">Creator Partner Login</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="btn-primary">Login</button>
+            
+            <p style="margin-top: 15px; font-size: 0.9em;">
+                <a href="#" style="color: #4A4A4A; text-decoration: none;">Forgot Password?</a>
+            </p>
+            
+            <button type="button" class="btn-primary btn-secondary">Create Partner Account</button>
+        </form>
+    </div>
+
+</body>
+</html>
